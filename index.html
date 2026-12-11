@@ -26,12 +26,13 @@ details.salaryDetails{display:inline-block;margin-left:5px;vertical-align:middle
   .updated strong{font-size:9px;line-height:1.1;white-space:nowrap}
   .headerActions{margin-top:5px;gap:3px;justify-content:flex-end;flex-wrap:nowrap}
   .miniBtn{padding:4px 5px;border-radius:6px;font-size:9px;line-height:1.1}
-  .siteLinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0 0 7px}
+  .siteLinks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:0 0 7px}
   .siteLinks a{justify-content:center;padding:5px 2px;border-radius:7px;font-size:0;white-space:nowrap}
   .siteLinks a:nth-child(1)::after{content:'사람인';font-size:9px}
   .siteLinks a:nth-child(2)::after{content:'잡코리아';font-size:9px}
   .siteLinks a:nth-child(3)::after{content:'리멤버';font-size:9px}
-  .siteLinks a:nth-child(4)::after{content:'잡플래닛';font-size:9px}
+  .siteLinks a:nth-child(4)::after{content:'캐치';font-size:9px}
+  .siteLinks a:nth-child(5)::after{content:'잡플래닛';font-size:9px}
   .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0 0 7px}
   .stat{padding:6px 5px;border-radius:8px;text-align:center;min-width:0}
   .stat .label{font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -72,7 +73,7 @@ details.salaryDetails{display:inline-block;margin-left:5px;vertical-align:middle
 <div><h1>Project Radar</h1><div class="sub">Opportunity tracker · Updated daily at 10:00</div></div>
 <div class="updated"><span>Last sync</span><strong id="updatedAt"></strong><div class="headerActions"><button class="miniBtn" id="reloadBtn" type="button">Reload</button><button class="miniBtn" id="updateRequestBtn" type="button">Sync</button><button class="miniBtn" id="settingsBtn" type="button">Preferences</button><button class="miniBtn" id="focusBtn" type="button">Focus</button></div></div>
 </header>
-<nav class="siteLinks" aria-label="채용 및 기업정보 사이트"><a href="https://www.saramin.co.kr" target="_blank" rel="noopener">사람인 열기 ↗</a><a href="https://www.jobkorea.co.kr" target="_blank" rel="noopener">잡코리아 열기 ↗</a><a href="https://career.rememberapp.co.kr/job/postings" target="_blank" rel="noopener">리멤버 열기 ↗</a><a href="https://www.jobplanet.co.kr" target="_blank" rel="noopener">잡플래닛 열기 ↗</a></nav>
+<nav class="siteLinks" aria-label="채용 및 기업정보 사이트"><a href="https://www.saramin.co.kr" target="_blank" rel="noopener">사람인 열기 ↗</a><a href="https://www.jobkorea.co.kr" target="_blank" rel="noopener">잡코리아 열기 ↗</a><a href="https://career.rememberapp.co.kr/job/postings" target="_blank" rel="noopener">리멤버 열기 ↗</a><a href="https://m.catch.co.kr/" target="_blank" rel="noopener">캐치 열기 ↗</a><a href="https://www.jobplanet.co.kr" target="_blank" rel="noopener">잡플래닛 열기 ↗</a></nav>
 <section class="stats">
 <div class="stat"><div class="label">검토 공고</div><div class="value" id="totalCount">0</div><div class="hint">현재 모집 확인</div></div>
 <div class="stat"><div class="label">직무 직접 적합</div><div class="value" id="directCount">0</div><div class="hint">단위세대·커뮤니티·상품개발</div></div>
@@ -82,7 +83,7 @@ details.salaryDetails{display:inline-block;margin-left:5px;vertical-align:middle
 <div class="notice"><strong>Display note</strong><span>Compensation details are collapsed by default. Use Preferences to adjust matching rules.</span></div>
 <div class="filters">
 <input id="search" type="search" placeholder="회사, 직무, 지역 검색">
-<select id="source"><option value="">모든 사이트</option><option>사람인</option><option>잡코리아</option><option>리멤버</option></select>
+<select id="source"><option value="">모든 사이트</option><option>사람인</option><option>잡코리아</option><option>리멤버</option><option>캐치</option></select>
 <select id="sort"><option value="rank">추천순</option><option value="deadline">마감 임박순</option><option value="commute">통근 짧은순</option><option value="rating">평점 높은순</option></select>
 <label class="toggle"><input id="regionPref" type="checkbox"><span id="regionLabel">선호지역만</span></label>
 <label class="toggle"><input id="careerPref" type="checkbox"><span id="careerLabel">경력범위 일치</span></label>

@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Radar</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f5;--surface:#fff;--surface2:#f0f1ef;--text:#1c1d1b;--muted:#6d706a;--line:#dedfdb;--brand:#176b55;--brandSoft:#e1f0ea;--warn:#9a5b13;--warnSoft:#fff0d8;--bad:#a33b35;--badSoft:#fbe8e6;--good:#176b55;--radius:14px;font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#151614;--surface:#1d1f1c;--surface2:#252824;--text:#f1f2ee;--muted:#a7aba3;--line:#343833;--brand:#75d5b4;--brandSoft:#173c31;--warn:#f2bd72;--warnSoft:#422d15;--bad:#f19a94;--badSoft:#452220}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);line-height:1.5}.wrap{max-width:1180px;margin:auto;padding:28px 20px 56px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:24px}h1{font-size:28px;line-height:1.2;letter-spacing:-.04em;margin:0 0 8px}.sub{color:var(--muted);font-size:13px}.updated{flex:none;text-align:right;color:var(--muted);font-size:12px}.updated strong{display:block;color:var(--text);font-size:14px}.siteLinks{display:flex;gap:8px;flex-wrap:wrap;margin:-10px 0 20px}.siteLinks a{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);text-decoration:none;font-size:12px;font-weight:650}.siteLinks a:hover{border-color:var(--brand);color:var(--brand)}.linkRow{display:flex;gap:10px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px}.stat .label{font-size:11px;color:var(--muted)}.stat .value{font-size:24px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.stat .hint{font-size:11px;color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}.filters input,.filters select{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:9px 11px;font:inherit;font-size:13px}.filters input{min-width:240px;flex:1}.toggle{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;cursor:pointer}.toggle input{min-width:auto}.notice{display:flex;gap:12px;align-items:flex-start;background:var(--warnSoft);color:var(--text);border-radius:12px;padding:12px 14px;margin-bottom:18px;font-size:12px}.notice strong{color:var(--warn)}.jobs{display:grid;gap:10px}.job{display:grid;grid-template-columns:48px minmax(230px,1.25fr) minmax(230px,1fr) minmax(170px,.8fr) 92px;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;transition:border-color .15s,transform .15s}.job:hover{border-color:var(--brand);transform:translateY(-1px)}.rank{font-size:22px;font-weight:750;color:var(--muted);font-variant-numeric:tabular-nums}.company{font-weight:700;font-size:15px}.title{font-size:12px;color:var(--muted);margin-top:2px}.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.tag{font-size:10px;padding:3px 7px;border-radius:999px;background:var(--surface2);color:var(--muted)}.tag.new{background:var(--brandSoft);color:var(--brand)}.tag.urgent{background:var(--badSoft);color:var(--bad)}.facts{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:12px}.facts span{color:var(--muted)}.facts b{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}.estimate{margin:0 0 10px;padding:9px 10px;border-radius:9px;background:var(--brandSoft);color:var(--text)}.estimate span{display:block;font-size:10px;color:var(--brand);font-weight:700}.estimate b{display:block;font-size:15px;margin:1px 0;font-variant-numeric:tabular-nums}.estimate small{display:block;color:var(--muted);font-size:10px}.estimate a{color:var(--brand);text-decoration:none}.risk{font-size:11px;color:var(--muted)}.risk strong{display:block;color:var(--text);font-size:12px;margin-bottom:3px}.score{text-align:right}.score .n{font-size:22px;font-weight:750;color:var(--brand);font-variant-numeric:tabular-nums}.score .label{font-size:10px;color:var(--muted)}a.open{display:inline-block;margin-top:7px;color:var(--brand);font-size:11px;text-decoration:none;font-weight:650}.empty{text-align:center;color:var(--muted);padding:40px}.legend{margin-top:20px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);padding-top:14px}.upper{margin-top:26px}.upper h2{font-size:17px;letter-spacing:-.02em;margin:0 0 10px}.upperGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.upperItem{border-left:3px solid var(--line);padding:8px 12px;background:var(--surface)}.upperItem b{font-size:13px}.upperItem p{font-size:11px;color:var(--muted);margin:4px 0}.upperItem a{font-size:11px;color:var(--brand);text-decoration:none}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.job{grid-template-columns:38px 1fr 88px}.facts,.detail{grid-column:2/4}.score{grid-column:3;grid-row:1}.upperGrid{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:20px 12px 40px}header{display:block}.updated{text-align:left;margin-top:12px}.stats{grid-template-columns:1fr 1fr}.job{grid-template-columns:32px 1fr}.score{grid-column:2;grid-row:auto;text-align:left;display:flex;gap:6px;align-items:baseline}.facts,.detail{grid-column:2}.filters{display:grid;grid-template-columns:1fr 1fr}.filters>input{grid-column:1/-1;min-width:100%;width:100%}.filters select,.toggle{width:100%;min-width:0}.toggle{justify-content:center;white-space:nowrap}.toggle input{min-width:auto}}
+
+.headerActions{display:flex;justify-content:flex-end;gap:6px;margin-top:8px}.miniBtn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;padding:6px 9px;font:inherit;font-size:11px;cursor:pointer}.miniBtn:hover{color:var(--brand);border-color:var(--brand)}.prefsOverlay{position:fixed;inset:0;background:rgba(0,0,0,.52);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.prefsOverlay.open{display:flex}.prefsPanel{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}.prefsPanel h2{margin:0 0 4px;font-size:20px}.prefsPanel>p{margin:0 0 18px;color:var(--muted);font-size:12px}.prefGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.prefField{display:grid;gap:5px}.prefField.wide{grid-column:1/-1}.prefField label{font-size:11px;color:var(--muted)}.prefField input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:9px;padding:9px 10px;font:inherit}.prefHint{color:var(--muted);font-size:10px}.prefActions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.prefActions button{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--surface2);color:var(--text);font:inherit;cursor:pointer}.prefActions .save{background:var(--brand);border-color:var(--brand);color:#fff}.privacyCover{display:none;margin:60px auto;max-width:520px;text-align:center;padding:44px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--muted)}.privacyCover b{display:block;color:var(--text);font-size:22px;margin-bottom:5px}body.privacy .siteLinks,body.privacy .stats,body.privacy .notice,body.privacy .filters,body.privacy .jobs,body.privacy .upper,body.privacy .legend{display:none}body.privacy .privacyCover{display:block}body.privacy #focusBtn{color:var(--brand);border-color:var(--brand)}@media(max-width:520px){.prefGrid{grid-template-columns:1fr}.prefField.wide{grid-column:auto}.headerActions{justify-content:flex-start}}
+
+details.salaryDetails{display:inline-block;margin-left:5px;vertical-align:middle}details.salaryDetails summary,details.estimate summary{cursor:pointer;color:var(--muted);font-size:10px;list-style:none}details.salaryDetails summary::-webkit-details-marker,details.estimate summary::-webkit-details-marker{display:none}details.salaryDetails summary:after,details.estimate summary:after{content:' +';color:var(--brand)}details.salaryDetails[open] summary:after,details.estimate[open] summary:after{content:' −'}details.salaryDetails b{display:block;font-size:10px;font-weight:500;margin-top:3px;color:var(--muted)}details.estimate{margin:0 0 8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:transparent}details.estimate>span,details.estimate>b,details.estimate>small{display:none}details.estimate[open]>span,details.estimate[open]>b,details.estimate[open]>small{display:block}details.estimate[open]>b{font-size:12px;color:var(--text);margin:2px 0}details.estimate[open]>span,details.estimate[open]>small{font-size:9px;color:var(--muted)}
+
+/* MOBILE_COMPACT_START */
+@media(max-width:520px){
+  .wrap{padding:8px 8px 28px}
+  header{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 8px;align-items:start;margin-bottom:7px}
+  h1{font-size:20px;line-height:1.05;margin:1px 0 0}
+  .sub{display:none}
+  .updated{margin:0;text-align:right;font-size:9px;line-height:1.1}
+  .updated>span{display:none}
+  .updated strong{font-size:9px;line-height:1.1;white-space:nowrap}
+  .headerActions{margin-top:5px;gap:3px;justify-content:flex-end;flex-wrap:nowrap}
+  .miniBtn{padding:4px 5px;border-radius:6px;font-size:9px;line-height:1.1}
+  .siteLinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0 0 7px}
+  .siteLinks a{justify-content:center;padding:5px 2px;border-radius:7px;font-size:0;white-space:nowrap}
+  .siteLinks a:nth-child(1)::after{content:'사람인';font-size:9px}
+  .siteLinks a:nth-child(2)::after{content:'잡코리아';font-size:9px}
+  .siteLinks a:nth-child(3)::after{content:'리멤버';font-size:9px}
+  .siteLinks a:nth-child(4)::after{content:'잡플래닛';font-size:9px}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0 0 7px}
+  .stat{padding:6px 5px;border-radius:8px;text-align:center;min-width:0}
+  .stat .label{font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat .value{font-size:17px;line-height:1.05;margin-top:2px}
+  .stat .hint{display:none}
+  .notice{display:none}
+  .filters{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;padding:0 0 7px;margin-bottom:7px}
+  .filters>input{grid-column:span 10!important;min-width:0!important;width:100%;padding:6px 8px;font-size:10px;border-radius:7px}
+  .filters select{grid-column:span 5;width:100%;min-width:0;padding:6px 7px;font-size:10px;border-radius:7px}
+  .filters .toggle{grid-column:span 2;width:100%;min-width:0;padding:5px 1px;gap:2px;border-radius:7px;font-size:0;justify-content:center}
+  .filters .toggle input{width:11px;height:11px;margin:0}
+  .filters .toggle span{display:none}
+  .filters .toggle:nth-of-type(1)::after{content:'지역';font-size:8px}
+  .filters .toggle:nth-of-type(2)::after{content:'7~8년';font-size:8px}
+  .filters .toggle:nth-of-type(3)::after{content:'연봉';font-size:8px}
+  .filters .toggle:nth-of-type(4)::after{content:'40분';font-size:8px}
+  .filters .toggle:nth-of-type(5)::after{content:'2.8+';font-size:8px}
+  .jobs{gap:7px}
+  .job{grid-template-columns:24px minmax(0,1fr);gap:5px 7px;padding:9px 8px;border-radius:10px}
+  .rank{font-size:11px}
+  .company{font-size:14px;line-height:1.15}
+  .title{font-size:11px;line-height:1.25;margin-top:2px}
+  .tags{gap:3px;margin-top:5px}
+  .tag{font-size:8px;padding:2px 5px}
+  .facts{gap:4px 8px;font-size:9px}
+  .risk{font-size:9px;line-height:1.35;padding:6px 7px}
+  .actions a{font-size:9px;padding:5px 7px}
+  .score{font-size:9px}
+  .score b{font-size:15px}
+  .upper{margin-top:14px}
+}
+/* MOBILE_COMPACT_END */
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1>Project Radar</h1><div class="sub">Opportunity tracker · Updated daily at 10:00</div></div>
+<div class="updated"><span>Last sync</span><strong id="updatedAt"></strong><div class="headerActions"><button class="miniBtn" id="reloadBtn" type="button">Reload</button><button class="miniBtn" id="updateRequestBtn" type="button">Sync</button><button class="miniBtn" id="settingsBtn" type="button">Preferences</button><button class="miniBtn" id="focusBtn" type="button">Focus</button></div></div>
+</header>
+<nav class="siteLinks" aria-label="채용 및 기업정보 사이트"><a href="https://www.saramin.co.kr" target="_blank" rel="noopener">사람인 열기 ↗</a><a href="https://www.jobkorea.co.kr" target="_blank" rel="noopener">잡코리아 열기 ↗</a><a href="https://career.rememberapp.co.kr/job/postings" target="_blank" rel="noopener">리멤버 열기 ↗</a><a href="https://www.jobplanet.co.kr" target="_blank" rel="noopener">잡플래닛 열기 ↗</a></nav>
+<section class="stats">
+<div class="stat"><div class="label">검토 공고</div><div class="value" id="totalCount">0</div><div class="hint">현재 모집 확인</div></div>
+<div class="stat"><div class="label">직무 직접 적합</div><div class="value" id="directCount">0</div><div class="hint">단위세대·커뮤니티·상품개발</div></div>
+<div class="stat"><div class="label">40분 이내</div><div class="value" id="commuteCount">0</div><div class="hint">카카오맵 도보 포함</div></div>
+<div class="stat"><div class="label">Range match</div><div class="value" id="salaryCount">0</div><div class="hint">Preferences 기준</div></div>
+</section>
+<div class="notice"><strong>Display note</strong><span>Compensation details are collapsed by default. Use Preferences to adjust matching rules.</span></div>
+<div class="filters">
+<input id="search" type="search" placeholder="회사, 직무, 지역 검색">
+<select id="source"><option value="">모든 사이트</option><option>사람인</option><option>잡코리아</option><option>리멤버</option></select>
+<select id="sort"><option value="rank">추천순</option><option value="deadline">마감 임박순</option><option value="commute">통근 짧은순</option><option value="rating">평점 높은순</option></select>
+<label class="toggle"><input id="regionPref" type="checkbox"><span id="regionLabel">선호지역만</span></label>
+<label class="toggle"><input id="careerPref" type="checkbox"><span id="careerLabel">경력범위 일치</span></label>
+<label class="toggle"><input id="salary5500" type="checkbox"><span id="salaryLabel">목표연봉 가능만</span></label>
+<label class="toggle"><input id="under40" type="checkbox"><span id="commuteLabel">통근시간 이내</span></label>
+<label class="toggle"><input id="rating28" type="checkbox"><span id="ratingLabel">최소평점 이상</span></label>
+</div>
+<main class="jobs" id="jobs"></main>
+<section class="upper" id="upperSection"><h2>상향지원 및 장기 참고</h2><div class="upperGrid" id="upper"></div></section>
+<div class="legend">추천점수는 직무 적합성, 경력 일치, 통근, 기업평점, 처우 확인 정도를 종합한 검토용 점수입니다. <span id="footerUpdated"></span></div>
+</div>
+
+<div class="privacyCover"><b>Project Radar</b><span>Workspace protected. Select Return to continue.</span></div><div class="prefsOverlay" id="prefsOverlay" role="dialog" aria-modal="true" aria-labelledby="prefsTitle"><form class="prefsPanel" id="prefsForm"><h2 id="prefsTitle">Preferences</h2><p>이 값은 이 브라우저에 저장되며 필터 기준으로 사용됩니다.</p><div class="prefGrid"><div class="prefField wide"><label for="prefRegions">선호 지역</label><input id="prefRegions" placeholder="강남구, 분당구, 송파구, 서초구"><div class="prefHint">쉼표로 구분하세요. ‘선호지역만’ 필터에 반영됩니다.</div></div><div class="prefField"><label for="prefCareerFrom">경력 시작</label><input id="prefCareerFrom" type="number" min="0" max="40"></div><div class="prefField"><label for="prefCareerTo">경력 끝</label><input id="prefCareerTo" type="number" min="0" max="40"></div><div class="prefField"><label for="prefSalary">목표 연봉 (만원)</label><input id="prefSalary" type="number" min="2000" step="100"></div><div class="prefField"><label for="prefCommute">최대 통근시간 (분)</label><input id="prefCommute" type="number" min="10" max="180"></div><div class="prefField"><label for="prefRating">최소 잡플래닛 평점</label><input id="prefRating" type="number" min="0" max="5" step="0.1"></div></div><div class="prefActions"><button type="button" id="prefReset">Reset</button><button type="button" id="prefCancel">Cancel</button><button class="save" type="submit">Save</button></div></form></div>
+<script>
+/*DATA_START*/
+const UPDATED_AT="2026-12-11 10:05 KST";
+const jobs=[
+  {
+    "rank": 1,
+    "company": "콕스디자인파트너스",
+    "careerMin": 5,
+    "careerMax": 8,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/companies/446116/reviews/%EC%BD%95%EC%8A%A4%EB%94%94%EC%9E%90%EC%9D%B8%ED%8C%8C%ED%8A%B8%EB%84%88%EC%8A%A4",
+    "title": "단위세대·커뮤니티 인테리어 디자인",
+    "source": "사람인",
+    "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55505933",
+    "deadline": "1월 5일",
+    "deadlineDate": "2027-01-05",
+    "location": "서울 서초구 양재",
+    "commute": 26,
+    "career": "5~8년",
+    "salary": "면접 후 결정",
+    "rating": 3.4,
+    "direct": true,
+    "new": false,
+    "score": 94,
+    "tags": [
+      "서초",
+      "과장급",
+      "단위세대",
+      "커뮤니티"
+    ],
+    "risk": "잡플래닛 3.4, 리뷰 5건. 공고상 연봉 범위는 공개되지 않음."
+  },
+  {
+    "rank": 2,
+    "company": "자이에스앤디",
+    "careerMin": 8,
+    "careerMax": 40,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "estimatedSalary": "5,200만~6,200만 원",
+    "estimateBasis": "2021년 대리 5,060만·과장 6,218만과 2026년 회사 평균자료를 교차한 보수적 추정",
+    "estimateUrl": "https://www.jobplanet.co.kr/companies/339306/salaries/%EC%9E%90%EC%9D%B4%EC%97%90%EC%8A%A4%EC%95%A4%EB%94%94",
+    "masterNote": "석사 별도 가산 규정은 확인되지 않음",
+    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EC%9E%90%EC%9D%B4%EC%97%90%EC%8A%A4%EC%95%A4%EB%94%94",
+    "title": "건축주택디자인팀 인테리어",
+    "source": "사람인",
+    "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55372087",
+    "deadline": "채용 시",
+    "deadlineDate": "2099-12-31",
+    "location": "서울 중구",
+    "commute": 47,
+    "career": "8년 이상",
+    "salary": "면접 후 결정",
+    "rating": 3.1,
+    "direct": true,
+    "new": false,
+    "score": 92,
+    "tags": [
+      "주택디자인",
+      "견본주택"
+    ],
+    "risk": "통근 47분. 연봉 5,500만 원 이상은 확인되지 않음."
+  },
+  {
+    "rank": 3,
+    "company": "디자인제이원",
+    "careerMin": 0,
+    "careerMax": 40,
+    "salaryMin": 4000,
+    "salaryMax": 6000,
+    "salaryQualified": true,
+    "jobplanet": "https://www.jobplanet.co.kr/companies/406341/reviews/%EB%94%94%EC%9E%90%EC%9D%B8%EC%A0%9C%EC%9D%B4%EC%9B%90",
+    "title": "공동주택 상품개발·커뮤니티 인테리어 디자인",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50175483",
+    "deadline": "12월 14일",
+    "deadlineDate": "2026-12-14",
+    "location": "서울 강남구 삼성",
+    "commute": 39,
+    "career": "경력직·주임/대리/팀장",
+    "salary": "연봉 4,000만~6,000만 원 (면접 후 결정)",
+    "rating": 3,
+    "direct": true,
+    "new": false,
+    "score": 89,
+    "tags": [
+      "공동주택",
+      "커뮤니티",
+      "Range match"
+    ],
+    "risk": "공고 공개 범위에 목표액이 포함되나 보장액 아님. 잡플래닛 기업 전체평점 3.0은 리뷰 1건이라 대표성이 낮음. 정자역 출발 카카오맵 대중교통 39분(도보 13분 포함)."
+  },
+  {
+    "rank": 4,
+    "company": "아데스위즈",
+    "careerMin": 1,
+    "careerMax": 40,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EC%95%84%EB%8D%B0%EC%8A%A4%EC%9C%84%EC%A6%88",
+    "title": "모델하우스 단위세대·커뮤니티 인테리어 설계",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50463387",
+    "deadline": "1월 1일",
+    "deadlineDate": "2027-01-01",
+    "location": "경기 용인시 기흥구",
+    "commute": 34,
+    "career": "1년 이상",
+    "salary": "회사내규",
+    "rating": null,
+    "direct": true,
+    "new": false,
+    "score": 89,
+    "tags": [
+      "단위세대",
+      "모델하우스",
+      "기흥"
+    ],
+    "risk": "정자역에서 수인분당선 직통 후 도보 포함 약 34분. 요구 경력은 1년 이상으로 7~8년차 포지션 적합성은 면접에서 확인 필요. 공개 연봉과 정확한 잡플래닛 전체평점·리뷰 수는 확인되지 않음."
+  },
+  {
+    "rank": 5,
+    "company": "스페이스플래너스",
+    "careerMin": 3,
+    "careerMax": 8,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/companies/512020/reviews/%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%ED%94%8C%EB%9E%98%EB%84%88%EC%8A%A4",
+    "title": "세대 설계 디자이너",
+    "source": "리멤버",
+    "url": "https://career.rememberapp.co.kr/job/posting/289432",
+    "deadline": "채용 시",
+    "deadlineDate": "2099-12-31",
+    "location": "서울 강남구 신사",
+    "commute": 37,
+    "career": "3~8년",
+    "salary": "협의",
+    "rating": null,
+    "direct": true,
+    "new": false,
+    "score": 88,
+    "tags": [
+      "과장급",
+      "세대설계",
+      "감리"
+    ],
+    "risk": "잡플래닛 리뷰 0건. 리멤버 직원 수 3명, 기업 평균연봉 5,400만 원은 제안액이 아님."
+  },
+  {
+    "rank": 6,
+    "company": "디자인데이",
+    "careerMin": 5,
+    "careerMax": 15,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/companies/360866/reviews/%EB%94%94%EC%9E%90%EC%9D%B8%EB%8D%B0%EC%9D%B4",
+    "title": "단위세대·커뮤니티 디자이너",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50165877",
+    "deadline": "12월 13일",
+    "deadlineDate": "2026-12-13",
+    "location": "서울 송파",
+    "commute": 29,
+    "career": "5~15년",
+    "salary": "내규·협의",
+    "rating": 4,
+    "direct": true,
+    "new": false,
+    "score": 85,
+    "tags": [
+      "송파",
+      "커뮤니티"
+    ],
+    "risk": "잡플래닛 4.0이지만 리뷰 1건이라 대표성이 낮고, 5,500만 원 이상 여부는 미확인."
+  },
+  {
+    "rank": 7,
+    "company": "하이드",
+    "careerMin": 0,
+    "careerMax": 40,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/search?query=%ED%95%98%EC%9D%B4%EB%93%9C%20%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4",
+    "title": "모델하우스·견본주택 단위세대 설계·시공",
+    "source": "사람인",
+    "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55607564",
+    "deadline": "12월 18일",
+    "deadlineDate": "2026-12-18",
+    "location": "서울 마포구 합정",
+    "commute": 56,
+    "career": "경력 연수무관",
+    "salary": "면접 후 결정",
+    "rating": null,
+    "direct": true,
+    "new": false,
+    "score": 82,
+    "tags": [
+      "모델하우스",
+      "견본주택",
+      "과장·차장"
+    ],
+    "risk": "동명 법인이 많아 잡플래닛 법인 동일성 확인 불가. 통근 최단 약 56분, 설계와 시공을 함께 담당."
+  },
+  {
+    "rank": 8,
+    "company": "소호아이앤디",
+    "careerMin": 1,
+    "careerMax": 40,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "estimatedSalary": "3,800만~4,600만 원",
+    "estimateBasis": "잡플래닛 입력 14건 평균 3,211만·국민연금 평균 4,575만·공고 하한을 교차한 추정",
+    "estimateUrl": "https://www.jobplanet.co.kr/companies/352770/salaries/%EC%86%8C%ED%98%B8%EC%95%84%EC%9D%B4%EC%95%A4%EB%94%94",
+    "masterNote": "석사 별도 가산 규정은 확인되지 않음",
+    "jobplanet": "https://www.jobplanet.co.kr/companies/352770/reviews/%EC%86%8C%ED%98%B8%EC%95%84%EC%9D%B4%EC%95%A4%EB%94%94",
+    "title": "단위세대·커뮤니티 설계",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50362645",
+    "deadline": "상시채용",
+    "deadlineDate": "2099-12-31",
+    "location": "서울 강남구 학동",
+    "commute": 33,
+    "career": "1년 이상",
+    "salary": "3,000만 원 이상·협의",
+    "rating": 1.6,
+    "direct": true,
+    "new": false,
+    "score": 81,
+    "tags": [
+      "강남",
+      "팀원·팀장"
+    ],
+    "risk": "7~8년차 처우 미확인. 월~목 18:30 퇴근, 잡플래닛 평점 1.6."
+  },
+  {
+    "rank": 9,
+    "company": "넥스트라이프",
+    "careerMin": 5,
+    "careerMax": 40,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/companies/100736/reviews/%EB%84%A5%EC%8A%A4%ED%8A%B8%EB%9D%BC%EC%9D%B4%ED%94%84",
+    "title": "단위세대·모델하우스·커뮤니티 설계부 경력직",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50346034",
+    "deadline": "12월 31일",
+    "deadlineDate": "2026-12-31",
+    "location": "서울 서초구 양재",
+    "commute": 28,
+    "career": "대리 5년 이상·팀장 10년 이상",
+    "salary": "회사 내규 (면접 후 결정)",
+    "rating": 1.5,
+    "direct": true,
+    "new": false,
+    "score": 79,
+    "tags": [
+      "단위세대",
+      "모델하우스",
+      "양재"
+    ],
+    "risk": "대리 포지션은 5년 이상으로 지원 범위에 해당하나 팀장은 10년 이상. 잡플래닛 기업 전체평점 1.5(리뷰 24건)로 선호평점 2.8 미달. 정자역 출발 카카오맵 최단 대중교통 28분(도보 12분 포함). 연봉 미공개."
+  },
+  {
+    "rank": 10,
+    "company": "바소디자인",
+    "careerMin": 2,
+    "careerMax": 10,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EB%B0%94%EC%86%8C%EB%94%94%EC%9E%90%EC%9D%B8",
+    "title": "주거공간 인테리어 디자이너",
+    "source": "리멤버",
+    "url": "https://career.rememberapp.co.kr/job/posting/350667",
+    "deadline": "1월 31일",
+    "deadlineDate": "2027-01-31",
+    "location": "서울 송파구 문정",
+    "commute": 37,
+    "career": "2~10년",
+    "salary": "협의",
+    "rating": null,
+    "direct": true,
+    "new": false,
+    "score": 79,
+    "tags": [
+      "송파",
+      "주거공간"
+    ],
+    "risk": "주거공간 설계 직무이나 아파트 단위세대·커뮤니티 전담은 아님. 7명 규모 소기업이며 잡플래닛 전체평점·리뷰 수와 확정 연봉 범위 미확인."
+  },
+  {
+    "rank": 11,
+    "company": "스페이스필모어",
+    "careerMin": 0,
+    "careerMax": 40,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/companies/489191/reviews/%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%ED%95%84%EB%AA%A8%EC%96%B4",
+    "title": "브랜드 아파트 단위세대·커뮤니티",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50447383",
+    "deadline": "12월 27일",
+    "deadlineDate": "2026-12-27",
+    "location": "서울 성동구 성수",
+    "commute": 53,
+    "career": "신입·경력",
+    "salary": "면접 후 결정",
+    "rating": 3,
+    "direct": true,
+    "new": false,
+    "score": 78,
+    "tags": [
+      "래미안·자이",
+      "분양설계"
+    ],
+    "risk": "공동주택 단위세대·커뮤니티 평면 기획과 실시설계 직무. 12월 27일까지 잡코리아 즉시지원이 확인됨. 통근 약 53분으로 기준 초과하며 잡플래닛 3.0은 리뷰 1건, 희망연봉 충족 여부는 미확인."
+  },
+  {
+    "rank": 12,
+    "company": "스튜디오한독",
+    "careerMin": 2,
+    "careerMax": 40,
+    "salaryMin": 3600,
+    "salaryMax": 7000,
+    "salaryQualified": true,
+    "jobplanet": null,
+    "title": "하이엔드 주거 공간 디자이너",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50276448",
+    "deadline": "12월 29일",
+    "deadlineDate": "2026-12-29",
+    "location": "서울 영등포구 여의도",
+    "commute": 62,
+    "career": "2년 이상",
+    "salary": "연봉 3,600만~7,000만 원 (면접 후 결정)",
+    "rating": null,
+    "direct": true,
+    "new": false,
+    "score": 78,
+    "tags": [
+      "하이엔드 주거",
+      "공개연봉",
+      "Range match"
+    ],
+    "risk": "공개 연봉 범위에 목표액이 포함되나 보장액 아님. 정자역 통근 약 60분대로 기준 초과. 잡플래닛에서 정확한 법인 평점·리뷰 수를 확인하지 못함."
+  },
+  {
+    "rank": 13,
+    "company": "피제이디자인",
+    "careerMin": 4,
+    "careerMax": 15,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/search?query=%ED%94%BC%EC%A0%9C%EC%9D%B4%EB%94%94%EC%9E%90%EC%9D%B8",
+    "title": "인테리어 설계 경력직 (모델하우스·주택홍보관)",
+    "source": "리멤버",
+    "url": "https://career.rememberapp.co.kr/job/posting/300882",
+    "deadline": "채용 시",
+    "deadlineDate": "2099-12-31",
+    "location": "서울 마포구 홍대입구",
+    "commute": 55,
+    "career": "4~15년",
+    "salary": "협의",
+    "rating": null,
+    "direct": true,
+    "new": false,
+    "score": 78,
+    "tags": [
+      "모델하우스",
+      "주택홍보관"
+    ],
+    "risk": "모델하우스·주택홍보관 경험을 직접 인정하는 직무. 통근 약 55분으로 기준 초과이며 정확한 법인의 잡플래닛 전체평점·리뷰 수와 확정 연봉 범위는 미확인."
+  },
+  {
+    "rank": 14,
+    "company": "대혜건축",
+    "careerMin": 1,
+    "careerMax": 5,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/companies/93761/reviews/%EB%8C%80%ED%98%9C%EA%B1%B4%EC%B6%95",
+    "title": "주거사업팀 인테리어 설계 경력사원",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/company/43096912/Recruit",
+    "deadline": "12월 19일",
+    "deadlineDate": "2026-12-19",
+    "location": "서울 강남구 논현",
+    "commute": 38,
+    "career": "1~5년",
+    "salary": "회사 내규·면접 후 결정",
+    "rating": 2.6,
+    "direct": true,
+    "new": false,
+    "score": 76,
+    "tags": [
+      "강남",
+      "단위세대",
+      "주거설계"
+    ],
+    "risk": "단위세대 주거 설계 직무와 강남 근무지는 적합하지만 요구 경력 상한이 5년으로 7년차에는 경력 초과 가능성이 큼. 잡플래닛 기업 전체평점 2.6으로 선호 기준 2.8 미달이며 연봉은 미공개."
+  },
+  {
+    "rank": 15,
+    "company": "드림하우스컴퍼니",
+    "careerMin": 7,
+    "careerMax": 40,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": null,
+    "title": "주거 인테리어 설계 디자인 팀장급",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50275762",
+    "deadline": "12월 29일",
+    "deadlineDate": "2026-12-29",
+    "location": "서울 서대문구 홍제",
+    "commute": 68,
+    "career": "7년 이상",
+    "salary": "회사 내규·면접 후 결정",
+    "rating": null,
+    "direct": true,
+    "new": false,
+    "score": 76,
+    "tags": [
+      "주거 인테리어",
+      "팀장급",
+      "7년 이상"
+    ],
+    "risk": "경력 조건은 정확히 맞지만 정자역 통근 약 60분 후반대로 기준 초과. 공개 연봉 없음. 잡플래닛에서 정확한 법인 평점·리뷰 수를 확인하지 못함."
+  },
+  {
+    "rank": 16,
+    "company": "가온디에스",
+    "careerMin": 4,
+    "careerMax": 10,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/companies/134367/reviews/%EA%B0%80%EC%98%A8%EB%94%94%EC%97%90%EC%8A%A4",
+    "title": "단위세대·커뮤니티 인테리어 설계",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50246442",
+    "deadline": "12월 26일",
+    "deadlineDate": "2026-12-26",
+    "location": "서울 마포구 서교",
+    "commute": 56,
+    "career": "4~10년",
+    "salary": "회사내규",
+    "rating": 2,
+    "direct": true,
+    "new": false,
+    "score": 75,
+    "tags": [
+      "단위세대",
+      "커뮤니티",
+      "대리·과장급"
+    ],
+    "risk": "정자역 출발 대중교통 약 56분으로 기준 초과. 잡플래닛 기업 전체평점 2.0, 리뷰 1건으로 선호 기준 미달이며 대표성이 낮음. 공개 연봉 범위는 없고 회사내규."
+  },
+  {
+    "rank": 17,
+    "company": "명성인토피아",
+    "careerMin": 2,
+    "careerMax": 40,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EB%AA%85%EC%84%B1%EC%9D%B8%ED%86%A0%ED%94%BC%EC%95%84",
+    "title": "공동주택 세대·모델하우스 설계 경력직",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50260558",
+    "deadline": "12월 27일",
+    "deadlineDate": "2026-12-27",
+    "location": "서울 송파",
+    "commute": 40,
+    "career": "2년 이상",
+    "salary": "회사내규",
+    "rating": 2.6,
+    "direct": true,
+    "new": true,
+    "score": 77,
+    "tags": [
+      "송파",
+      "단위세대",
+      "모델하우스"
+    ],
+    "risk": "공동주택 세대·모델하우스 설계 공고가 12월 27일까지 즉시지원 가능으로 확인됨. 잡플래닛 2.6으로 선호 기준 미달이며 연봉 확정 정보 없음."
+  },
+  {
+    "rank": 18,
+    "company": "오지아이건설",
+    "careerMin": 0,
+    "careerMax": 3,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EC%98%A4%EC%A7%80%EC%95%84%EC%9D%B4%EA%B1%B4%EC%84%A4",
+    "title": "건축·인테리어 설계 및 계획",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50464120",
+    "deadline": "12월 31일",
+    "deadlineDate": "2026-12-31",
+    "location": "서울 송파구 문정",
+    "commute": 41,
+    "career": "경력 0~3년",
+    "salary": "회사내규",
+    "rating": null,
+    "direct": false,
+    "new": false,
+    "score": 74,
+    "tags": [
+      "송파",
+      "문정역",
+      "건축·인테리어 설계"
+    ],
+    "risk": "건축·인테리어 설계와 CAD·SketchUp 업무는 경력과 연결되지만, 주거 상품개발 전담 공고는 아니며 요구 경력은 0~3년으로 7~8년차보다 낮음. 공개 연봉은 회사내규이고 잡코리아 기업 평균 4,948만 원은 제안액이 아님. 정확한 잡플래닛 전체평점·리뷰 수는 확인되지 않음. 정자역 출발은 환승·도보 포함 약 41분으로 선호 기준보다 소폭 초과."
+  },
+  {
+    "rank": 19,
+    "company": "디자인리소",
+    "careerMin": 5,
+    "careerMax": 40,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EB%94%94%EC%9E%90%EC%9D%B8%EB%A6%AC%EC%86%8C",
+    "title": "인테리어 디자이너",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50357590",
+    "deadline": "12월 12일",
+    "deadlineDate": "2026-12-12",
+    "location": "서울 송파구 문정",
+    "commute": 37,
+    "career": "5년 이상",
+    "salary": "내규·협의",
+    "rating": null,
+    "direct": false,
+    "new": false,
+    "score": 72,
+    "tags": [
+      "커뮤니티 경험우대",
+      "송파"
+    ],
+    "risk": "아파트 커뮤니티 전담이 아니라 교육시설 등 혼합업무."
+  },
+  {
+    "rank": 20,
+    "company": "미노디자인",
+    "careerMin": 0,
+    "careerMax": 40,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EB%AF%B8%EB%85%B8%EB%94%94%EC%9E%90%EC%9D%B8",
+    "title": "세대·커뮤니티 기획 및 실시설계",
+    "source": "사람인",
+    "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55586108",
+    "deadline": "12월 16일",
+    "deadlineDate": "2026-12-16",
+    "location": "서울 강남구 신사",
+    "commute": 37,
+    "career": "경력 연수무관",
+    "salary": "면접 후 결정",
+    "rating": null,
+    "direct": true,
+    "new": false,
+    "score": 70,
+    "tags": [
+      "강남",
+      "9:30 출근"
+    ],
+    "risk": "사원·주임·대리급이라 7~8년차 직급·처우가 맞지 않을 가능성."
+  },
+  {
+    "rank": 21,
+    "company": "아울디자인",
+    "careerMin": 3,
+    "careerMax": 40,
+    "salaryMin": 5000,
+    "salaryMax": 8000,
+    "salaryQualified": true,
+    "estimatedSalary": "5,000만~6,200만 원",
+    "estimateBasis": "현재 공고 5,000만~8,000만·사람인 평균 4,461만/최고 6,157만·잡플래닛 연봉 20건을 반영한 보수적 추정",
+    "estimateUrl": "https://www.jobplanet.co.kr/companies/350442/salaries/%EC%95%84%EC%9A%B8%EB%94%94%EC%9E%90%EC%9D%B8",
+    "masterNote": "석사 별도 가산 규정은 확인되지 않음",
+    "jobplanet": "https://www.jobplanet.co.kr/companies/350442/reviews/%EC%95%84%EC%9A%B8%EB%94%94%EC%9E%90%EC%9D%B8",
+    "title": "주거·상업 인테리어 설계",
+    "source": "잡코리아",
+    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50402122",
+    "deadline": "12월 20일",
+    "deadlineDate": "2026-12-20",
+    "location": "서울 마포",
+    "commute": 67,
+    "career": "3년 이상",
+    "salary": "5,000만~8,000만 원·면접결정",
+    "rating": 2.8,
+    "direct": false,
+    "new": false,
+    "score": 68,
+    "tags": [
+      "연봉범위 공개"
+    ],
+    "risk": "공개 범위에 목표 5,500만 원이 포함되지만 보장액이 아님. 통근 67분, 주거 전담 공고 아님."
+  }
+];
+const upper=[];
+/*DATA_END*/
+(function radarAppV2(){const $=s=>document.querySelector(s);const fmtRating=r=>r==null?'미확인':r.toFixed(1);function daysLeft(d){if(d.startsWith('2099'))return 9999;return Math.ceil((new Date(d+'T23:59:59+09:00')-new Date())/86400000)}const PREF_DEFAULTS={regions:'강남구, 분당구, 송파구, 서초구',careerFrom:7,careerTo:8,targetSalary:5500,maxCommute:40,minRating:2.8};function loadPrefs(){try{return {...PREF_DEFAULTS,...JSON.parse(localStorage.getItem('projectRadarPrefs')||'{}')}}catch(e){return {...PREF_DEFAULTS}}}let prefs=loadPrefs();function regionTerms(){return String(prefs.regions||'').split(',').map(x=>x.trim()).filter(Boolean)}function applyPrefs(){$('#prefRegions').value=prefs.regions;$('#prefCareerFrom').value=prefs.careerFrom;$('#prefCareerTo').value=prefs.careerTo;$('#prefSalary').value=prefs.targetSalary;$('#prefCommute').value=prefs.maxCommute;$('#prefRating').value=prefs.minRating;$('#regionLabel').textContent='선호지역만';$('#careerLabel').textContent=`경력 ${prefs.careerFrom}~${prefs.careerTo}년`;$('#salaryLabel').textContent='Range match';$('#commuteLabel').textContent=`${prefs.maxCommute}분 이내`;$('#ratingLabel').textContent=`평점 ${Number(prefs.minRating).toFixed(1)}+`}function render(){let list=[...jobs],q=$('#search').value.trim().toLowerCase(),src=$('#source').value;if(q)list=list.filter(j=>[j.company,j.title,j.location,j.tags.join(' ')].join(' ').toLowerCase().includes(q));if(src)list=list.filter(j=>j.source===src);if($('#regionPref').checked){let terms=regionTerms();list=list.filter(j=>terms.some(t=>j.location.includes(t)))}if($('#careerPref').checked)list=list.filter(j=>j.careerMax>=Number(prefs.careerFrom)&&j.careerMin<=Number(prefs.careerTo));if($('#salary5500').checked)list=list.filter(j=>j.salaryMax!=null&&j.salaryMax>=Number(prefs.targetSalary));if($('#under40').checked)list=list.filter(j=>j.commute<=Number(prefs.maxCommute));if($('#rating28').checked)list=list.filter(j=>j.rating!=null&&j.rating>=Number(prefs.minRating));let sort=$('#sort').value;list.sort((a,b)=>sort==='deadline'?daysLeft(a.deadlineDate)-daysLeft(b.deadlineDate):sort==='commute'?a.commute-b.commute:sort==='rating'?(b.rating??-1)-(a.rating??-1):a.rank-b.rank);$('#totalCount').textContent=list.length;$('#directCount').textContent=list.filter(j=>j.direct).length;$('#commuteCount').textContent=list.filter(j=>j.commute<=Number(prefs.maxCommute)).length;$('#salaryCount').textContent=list.filter(j=>j.salaryMax!=null&&j.salaryMax>=Number(prefs.targetSalary)).length;$('#upperSection').style.display=$('#salary5500').checked?'none':'block';$('#jobs').innerHTML=list.length?list.map(j=>{let urgent=daysLeft(j.deadlineDate)<=7,salaryFit=j.salaryMax!=null&&j.salaryMax>=Number(prefs.targetSalary);return `<article class="job"><div class="rank">${j.rank}</div><div><div class="company">${j.company}</div><div class="title">${j.title}</div><div class="tags">${j.new?'<span class="tag new">신규</span>':''}${urgent?'<span class="tag urgent">마감임박</span>':''}<span class="tag">${j.source}</span>${salaryFit?'<span class="tag new">Range match</span>':''}${j.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div><div class="facts"><div><span>경력</span> <b>${j.career}</b></div><div><span>통근</span> <b>${j.commute}분</b></div><div><span>지역</span> <b>${j.location}</b></div><div><span>평점</span> <b>${fmtRating(j.rating)}</b></div><div><span>마감</span> <b>${j.deadline}</b></div><div><span>처우</span><details class="salaryDetails"><summary>View</summary><b>${j.salary}</b></details></div></div><div class="detail">${j.estimatedSalary?`<details class="estimate"><summary>Estimate available</summary><span>7~8년차 대리·초기 과장 예상 기본연봉</span><b>${j.estimatedSalary}</b><small>${j.estimateBasis}<br>${j.masterNote} · <a href="${j.estimateUrl}" target="_blank" rel="noopener">연봉 근거 보기 →</a></small></details>`:''}<div class="risk"><strong>확인할 점</strong>${j.risk}<div class="linkRow"><a class="open" href="${j.url}" target="_blank" rel="noopener">채용공고 열기 →</a><a class="open" href="${j.jobplanet}" target="_blank" rel="noopener">잡플래닛 평점·후기 →</a></div></div></div><div class="score"><div class="n">${j.score}</div><div class="label">적합도</div></div></article>`}).join(''):`<div class="empty">현재 설정과 필터에 맞는 항목이 없습니다. Preferences 또는 필터를 조정해 보세요.</div>`}function openPrefs(){applyPrefs();$('#prefsOverlay').classList.add('open')}function closePrefs(){$('#prefsOverlay').classList.remove('open')}$('#prefsForm').addEventListener('submit',e=>{e.preventDefault();prefs={regions:$('#prefRegions').value.trim(),careerFrom:Number($('#prefCareerFrom').value)||0,careerTo:Number($('#prefCareerTo').value)||40,targetSalary:Number($('#prefSalary').value)||5500,maxCommute:Number($('#prefCommute').value)||40,minRating:Number($('#prefRating').value)||0};if(prefs.careerFrom>prefs.careerTo)[prefs.careerFrom,prefs.careerTo]=[prefs.careerTo,prefs.careerFrom];try{localStorage.setItem('projectRadarPrefs',JSON.stringify(prefs))}catch(e){}applyPrefs();closePrefs();render()});$('#reloadBtn').addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('refresh',Date.now());location.replace(u.href)});$('#updateRequestBtn').addEventListener('click',async()=>{const b=$('#updateRequestBtn'),text='Project Radar의 채용 데이터를 지금 수동 업데이트해줘';try{await navigator.clipboard.writeText(text);b.textContent='Copied';setTimeout(()=>b.textContent='Sync',1600)}catch(e){b.textContent='Ask in chat';setTimeout(()=>b.textContent='Sync',1800)}});$('#settingsBtn').addEventListener('click',openPrefs);$('#prefCancel').addEventListener('click',closePrefs);$('#prefReset').addEventListener('click',()=>{prefs={...PREF_DEFAULTS};applyPrefs()});$('#prefsOverlay').addEventListener('click',e=>{if(e.target===$('#prefsOverlay'))closePrefs()});$('#focusBtn').addEventListener('click',()=>{let on=document.body.classList.toggle('privacy');$('#focusBtn').textContent=on?'Return':'Focus'});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#prefsOverlay').classList.contains('open')){document.body.classList.add('privacy');$('#focusBtn').textContent='Return'}});$('#updatedAt').textContent=UPDATED_AT;$('#footerUpdated').textContent='Data updated: '+UPDATED_AT;$('#upper').innerHTML=upper.map(x=>`<div class="upperItem"><b>${x.company} · ${x.title}</b><p>${x.note}</p><a href="${x.url}" target="_blank" rel="noopener">공고 열기 →</a></div>`).join('');['search','source','sort','regionPref','careerPref','salary5500','under40','rating28'].forEach(id=>$('#'+id).addEventListener('input',render));applyPrefs();render()})();
+</script>
+</body>
+</html>

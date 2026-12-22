@@ -99,7 +99,7 @@ details.salaryDetails{display:inline-block;margin-left:5px;vertical-align:middle
 <div class="privacyCover"><b>Project Radar</b><span>Workspace protected. Select Return to continue.</span></div><div class="prefsOverlay" id="prefsOverlay" role="dialog" aria-modal="true" aria-labelledby="prefsTitle"><form class="prefsPanel" id="prefsForm"><h2 id="prefsTitle">Preferences</h2><p>이 값은 이 브라우저에 저장되며 필터 기준으로 사용됩니다.</p><div class="prefGrid"><div class="prefField wide"><label for="prefRegions">선호 지역</label><input id="prefRegions" placeholder="강남구, 분당구, 송파구, 서초구"><div class="prefHint">쉼표로 구분하세요. ‘선호지역만’ 필터에 반영됩니다.</div></div><div class="prefField"><label for="prefCareerFrom">경력 시작</label><input id="prefCareerFrom" type="number" min="0" max="40"></div><div class="prefField"><label for="prefCareerTo">경력 끝</label><input id="prefCareerTo" type="number" min="0" max="40"></div><div class="prefField"><label for="prefSalary">목표 연봉 (만원)</label><input id="prefSalary" type="number" min="2000" step="100"></div><div class="prefField"><label for="prefCommute">최대 통근시간 (분)</label><input id="prefCommute" type="number" min="10" max="180"></div><div class="prefField"><label for="prefRating">최소 잡플래닛 평점</label><input id="prefRating" type="number" min="0" max="5" step="0.1"></div></div><div class="prefActions"><button type="button" id="prefReset">Reset</button><button type="button" id="prefCancel">Cancel</button><button class="save" type="submit">Save</button></div></form></div>
 <script>
 /*DATA_START*/
-const UPDATED_AT="2026-12-21 10:00 KST";
+const UPDATED_AT="2026-12-22 10:00 KST";
 const jobs=[
   {
     "rank": 1,
@@ -558,8 +558,8 @@ const jobs=[
     "company": "스튜디오한독",
     "careerMin": 2,
     "careerMax": 40,
-    "salaryMin": 3600,
-    "salaryMax": 7000,
+    "salaryMin": 4000,
+    "salaryMax": 6000,
     "salaryQualified": true,
     "jobplanet": null,
     "title": "하이엔드 주거 공간 디자이너",
@@ -570,7 +570,7 @@ const jobs=[
     "location": "서울 영등포구 여의도",
     "commute": 62,
     "career": "2년 이상",
-    "salary": "연봉 3,600만~7,000만 원 (면접 후 결정)",
+    "salary": "연 4,000만~6,000만 원",
     "rating": null,
     "direct": true,
     "new": false,
@@ -580,7 +580,7 @@ const jobs=[
       "공개연봉",
       "Range match"
     ],
-    "risk": "공개 연봉 범위에 목표액이 포함되나 보장액 아님. 정자역 통근 약 60분대로 기준 초과. 잡플래닛에서 정확한 법인 평점·리뷰 수를 확인하지 못함."
+    "risk": "공개 연봉 범위에 목표액이 포함되나 보장액은 아님. 정자역 통근 약 60분대로 기준 초과. 잡플래닛에서 정확한 법인 평점·리뷰 수를 확인하지 못함."
   },
   {
     "rank": 17,
@@ -731,8 +731,8 @@ const jobs=[
     "company": "온더디자인",
     "careerMin": 1,
     "careerMax": 40,
-    "salaryMin": null,
-    "salaryMax": null,
+    "salaryMin": 3200,
+    "salaryMax": 4500,
     "salaryQualified": false,
     "jobplanet": "https://www.jobplanet.co.kr/search?query=%EC%98%A8%EB%8D%94%EB%94%94%EC%9E%90%EC%9D%B8",
     "title": "주거 인테리어 경력 디자이너",
@@ -743,7 +743,7 @@ const jobs=[
     "location": "경기 과천시",
     "commute": 45,
     "career": "1년 이상",
-    "salary": "회사내규·면접 후 결정",
+    "salary": "연 3,200만~4,500만 원",
     "rating": null,
     "direct": true,
     "new": false,
@@ -754,7 +754,7 @@ const jobs=[
       "과천",
       "포트폴리오"
     ],
-    "risk": "주거 인테리어 설계 직무 자체는 직접 적합. 과천 근무로 목표 통근 40분을 넘을 가능성이 있고 공개 연봉·학력 조건·정확한 법인 평점은 미확인."
+    "risk": "주거 인테리어 설계 직무 자체는 직접 적합. 과천 근무로 목표 통근 40분을 넘을 가능성이 있고 공개 연봉 상단도 목표보다 낮다."
   },
   {
     "rank": 23,
@@ -832,10 +832,10 @@ const jobs=[
     "location": "서울 영등포구 양평동",
     "commute": 58,
     "career": "4년 이상",
-    "salary": "연봉 4,200만원 (면접 후 결정)",
+    "salary": "연 4,200만 원",
     "rating": null,
     "direct": true,
-    "new": true,
+    "new": false,
     "score": 74,
     "tags": [
       "주거",
@@ -843,7 +843,7 @@ const jobs=[
       "신규",
       "영등포"
     ],
-    "risk": "직무는 주거 인테리어에 직접 적합하나 정자역 대중교통 약 58분으로 선호 통근시간 초과. 공개 연봉 4,200만원으로 목표 5,500만원 미달. 정확한 잡플래닛 전체평점·리뷰 수는 확인되지 않음."
+    "risk": "잡코리아 상세에서 연 4,200만 원과 즉시지원을 확인. 주거 인테리어 직접 적합이나 목표 연봉보다 낮고 통근시간이 길다."
   },
   {
     "rank": 26,
@@ -933,14 +933,195 @@ const jobs=[
       "3D"
     ],
     "risk": "경력 조건과 설계 역량은 맞지만 주거 전담 여부가 불명확하고 통근시간이 길다. 확정 연봉 숫자는 공개되지 않음."
+  },
+  {
+    "rank": 29,
+    "company": "㈜에몬스가구",
+    "careerMin": 3,
+    "careerMax": 40,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/companies/21122/reviews/%EC%97%90%EB%AA%AC%EC%8A%A4%EA%B0%80%EA%B5%AC",
+    "title": "인테리어사업부 주거공간 설계·영업",
+    "source": "사람인",
+    "url": "https://emons.career.greetinghr.com/ko/o/242949",
+    "deadline": "12월 31일",
+    "deadlineDate": "2026-12-31",
+    "location": "인천 남동구 고잔동",
+    "commute": 83,
+    "career": "3년 이상",
+    "salary": "경력·역량에 따라 협의",
+    "rating": 2.9,
+    "direct": true,
+    "new": true,
+    "score": 72,
+    "tags": [
+      "주거공간",
+      "주방가구",
+      "신규사업"
+    ],
+    "risk": "정자역 통근 약 83분으로 선호 기준 초과. 주말근무 가능 조건과 설계·영업 병행. 잡플래닛 2.9, 리뷰 247건. 공개 연봉 범위는 없음."
+  },
+  {
+    "rank": 30,
+    "company": "㈜대웅개발",
+    "careerMin": 8,
+    "careerMax": 15,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/companies/423913/reviews/%EB%8C%80%EC%9B%85%EA%B0%9C%EB%B0%9C",
+    "title": "공간기획(건축·인테리어) 경력",
+    "source": "리멤버",
+    "url": "https://career.rememberapp.co.kr/job/posting/360275",
+    "deadline": "채용 시",
+    "deadlineDate": "2099-12-31",
+    "location": "서울 강남구 삼성동",
+    "commute": 36,
+    "career": "8~15년",
+    "salary": "협의",
+    "rating": 1.6,
+    "direct": false,
+    "new": true,
+    "score": 70,
+    "tags": [
+      "강남",
+      "공간기획",
+      "발주처",
+      "글로벌"
+    ],
+    "risk": "잡플래닛 1.6, 리뷰 43건으로 선호 기준 미달. 발리 근무 및 현장 업무 가능 조건이 있으며 공동주택 직접 설계보다는 발주처 공간기획·PM 성격. 직무 확장성이 커 리스크를 명시해 포함."
+  },
+  {
+    "rank": 31,
+    "company": "알스퀘어디자인",
+    "careerMin": 3,
+    "careerMax": 15,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EC%95%8C%EC%8A%A4%ED%80%98%EC%96%B4%EB%94%94%EC%9E%90%EC%9D%B8",
+    "title": "인테리어 설계(Design) 담당자",
+    "source": "리멤버",
+    "url": "https://career.rememberapp.co.kr/job/posting/355489",
+    "deadline": "12월 23일",
+    "deadlineDate": "2026-12-23",
+    "location": "서울 서초구",
+    "commute": 38,
+    "career": "3~15년",
+    "salary": "미공개",
+    "rating": null,
+    "direct": true,
+    "new": true,
+    "score": 74,
+    "tags": [
+      "신규",
+      "서초",
+      "설계",
+      "마감임박"
+    ],
+    "risk": "리멤버에서 현재 지원 가능, 12월 23일 마감으로 확인. 경력 범위와 서초 근무는 적합하나 주거 전담 여부와 공개 연봉·잡플래닛 전체평점은 미확인."
+  },
+  {
+    "rank": 32,
+    "company": "크래프터",
+    "careerMin": 2,
+    "careerMax": 10,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/search?query=%ED%81%AC%EB%9E%98%ED%94%84%ED%84%B0",
+    "title": "인테리어 기획·기본 설계 디자이너",
+    "source": "사람인",
+    "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55574936",
+    "deadline": "12월 31일",
+    "deadlineDate": "2026-12-31",
+    "location": "서울 성동구",
+    "commute": 52,
+    "career": "2~10년",
+    "salary": "면접 후 결정",
+    "rating": null,
+    "direct": true,
+    "new": true,
+    "score": 72,
+    "tags": [
+      "신규",
+      "기획",
+      "기본설계",
+      "실시설계"
+    ],
+    "risk": "사람인 상세에서 현재 입사지원과 설계·실시설계 업무를 확인. 주거·단위세대 전담 여부, 공개 연봉과 잡플래닛 전체평점은 미확인."
+  },
+  {
+    "rank": 33,
+    "company": "쿠다디자인",
+    "careerMin": 2,
+    "careerMax": 40,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EC%BF%A0%EB%8B%A4%EB%94%94%EC%9E%90%EC%9D%B8",
+    "title": "주거 인테리어 디자이너 경력직",
+    "source": "사람인",
+    "url": "https://saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55722731",
+    "deadline": "12월 31일",
+    "deadlineDate": "2026-12-31",
+    "location": "인천 남동구",
+    "commute": 85,
+    "career": "2년 이상",
+    "salary": "미공개",
+    "rating": null,
+    "direct": true,
+    "new": true,
+    "score": 68,
+    "tags": [
+      "신규",
+      "주거",
+      "CAD",
+      "3D"
+    ],
+    "risk": "아파트·주거 기획·설계와 사람인 입사지원을 확인. 인천 남동구로 통근 기준을 크게 초과하며 공개 연봉과 정확한 기업 평점은 미확인."
+  },
+  {
+    "rank": 34,
+    "company": "희림종합건축사사무소",
+    "careerMin": 3,
+    "careerMax": 40,
+    "salaryMin": null,
+    "salaryMax": null,
+    "salaryQualified": false,
+    "jobplanet": "https://www.jobplanet.co.kr/search?query=%ED%9D%AC%EB%A6%BC%EC%A2%85%ED%95%A9%EA%B1%B4%EC%B6%95%EC%82%AC%EC%82%AC%EB%AC%B4%EC%86%8C",
+    "title": "설계부문 경력사원 (주거건축 포함)",
+    "source": "캐치",
+    "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/543618",
+    "deadline": "12월 31일",
+    "deadlineDate": "2026-12-31",
+    "location": "서울 강동구",
+    "commute": 55,
+    "career": "3년 이상",
+    "salary": "미공개",
+    "rating": null,
+    "direct": false,
+    "new": true,
+    "score": 65,
+    "tags": [
+      "신규",
+      "주거건축",
+      "설계",
+      "대형사"
+    ],
+    "risk": "캐치 상세에서 현재 접수 중이며 주거건축 부문을 포함한 경력 설계 채용으로 확인. 인테리어 전담 직무는 아니고 통근 기준 초과, 공개 연봉은 미확인."
   }
 ];
-const upper=[{
-  "company": "디블록그룹",
-  "title": "Design Creative 상품기획실",
-  "note": "건설·부동산개발사 공간 상품기획. 공동주택·호텔·복합개발 인테리어 기획이 포함되지만 경력 15년 이상 책임자급이라 장기 상향지원으로 분류.",
-  "url": "https://career.rememberapp.co.kr/job/posting/351646"
-}];
+const upper=[
+  {
+    "company": "디블록그룹",
+    "title": "Design Creative 상품기획실",
+    "note": "건설·부동산개발사 공간 상품기획. 공동주택·호텔·복합개발 인테리어 기획이 포함되지만 경력 15년 이상 책임자급이라 장기 상향지원으로 분류.",
+    "url": "https://career.rememberapp.co.kr/job/posting/351646"
+  }
+];
 /*DATA_END*/
 (function radarAppV2(){const $=s=>document.querySelector(s);const fmtRating=r=>r==null?'미확인':r.toFixed(1);function daysLeft(d){if(d.startsWith('2099'))return 9999;return Math.ceil((new Date(d+'T23:59:59+09:00')-new Date())/86400000)}const PREF_DEFAULTS={regions:'강남구, 분당구, 송파구, 서초구',careerFrom:7,careerTo:8,targetSalary:5500,maxCommute:40,minRating:2.8};function loadPrefs(){try{return {...PREF_DEFAULTS,...JSON.parse(localStorage.getItem('projectRadarPrefs')||'{}')}}catch(e){return {...PREF_DEFAULTS}}}let prefs=loadPrefs();function regionTerms(){return String(prefs.regions||'').split(',').map(x=>x.trim()).filter(Boolean)}function applyPrefs(){$('#prefRegions').value=prefs.regions;$('#prefCareerFrom').value=prefs.careerFrom;$('#prefCareerTo').value=prefs.careerTo;$('#prefSalary').value=prefs.targetSalary;$('#prefCommute').value=prefs.maxCommute;$('#prefRating').value=prefs.minRating;$('#regionLabel').textContent='선호지역만';$('#careerLabel').textContent=`경력 ${prefs.careerFrom}~${prefs.careerTo}년`;$('#salaryLabel').textContent='Range match';$('#commuteLabel').textContent=`${prefs.maxCommute}분 이내`;$('#ratingLabel').textContent=`평점 ${Number(prefs.minRating).toFixed(1)}+`}function render(){let list=[...jobs],q=$('#search').value.trim().toLowerCase(),src=$('#source').value;if(q)list=list.filter(j=>[j.company,j.title,j.location,j.tags.join(' ')].join(' ').toLowerCase().includes(q));if(src)list=list.filter(j=>j.source===src);if($('#regionPref').checked){let terms=regionTerms();list=list.filter(j=>terms.some(t=>j.location.includes(t)))}if($('#careerPref').checked)list=list.filter(j=>j.careerMax>=Number(prefs.careerFrom)&&j.careerMin<=Number(prefs.careerTo));if($('#salary5500').checked)list=list.filter(j=>j.salaryMax!=null&&j.salaryMax>=Number(prefs.targetSalary));if($('#under40').checked)list=list.filter(j=>j.commute<=Number(prefs.maxCommute));if($('#rating28').checked)list=list.filter(j=>j.rating!=null&&j.rating>=Number(prefs.minRating));let sort=$('#sort').value;list.sort((a,b)=>sort==='deadline'?daysLeft(a.deadlineDate)-daysLeft(b.deadlineDate):sort==='commute'?a.commute-b.commute:sort==='rating'?(b.rating??-1)-(a.rating??-1):a.rank-b.rank);$('#totalCount').textContent=list.length;$('#directCount').textContent=list.filter(j=>j.direct).length;$('#commuteCount').textContent=list.filter(j=>j.commute<=Number(prefs.maxCommute)).length;$('#salaryCount').textContent=list.filter(j=>j.salaryMax!=null&&j.salaryMax>=Number(prefs.targetSalary)).length;$('#upperSection').style.display=$('#salary5500').checked?'none':'block';$('#jobs').innerHTML=list.length?list.map(j=>{let urgent=daysLeft(j.deadlineDate)<=7,salaryFit=j.salaryMax!=null&&j.salaryMax>=Number(prefs.targetSalary);return `<article class="job"><div class="rank">${j.rank}</div><div><div class="company">${j.company}</div><div class="title">${j.title}</div><div class="tags">${j.new?'<span class="tag new">신규</span>':''}${urgent?'<span class="tag urgent">마감임박</span>':''}<span class="tag">${j.source}</span>${salaryFit?'<span class="tag new">Range match</span>':''}${j.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div><div class="facts"><div><span>경력</span> <b>${j.career}</b></div><div><span>통근</span> <b>${j.commute}분</b></div><div><span>지역</span> <b>${j.location}</b></div><div><span>평점</span> <b>${fmtRating(j.rating)}</b></div><div><span>마감</span> <b>${j.deadline}</b></div><div><span>처우</span><details class="salaryDetails"><summary>View</summary><b>${j.salary}</b></details></div></div><div class="detail">${j.estimatedSalary?`<details class="estimate"><summary>Estimate available</summary><span>7~8년차 대리·초기 과장 예상 기본연봉</span><b>${j.estimatedSalary}</b><small>${j.estimateBasis}<br>${j.masterNote} · <a href="${j.estimateUrl}" target="_blank" rel="noopener">연봉 근거 보기 →</a></small></details>`:''}<div class="risk"><strong>확인할 점</strong>${j.risk}<div class="linkRow"><a class="open" href="${j.url}" target="_blank" rel="noopener">채용공고 열기 →</a><a class="open" href="${j.jobplanet}" target="_blank" rel="noopener">잡플래닛 평점·후기 →</a></div></div></div><div class="score"><div class="n">${j.score}</div><div class="label">적합도</div></div></article>`}).join(''):`<div class="empty">현재 설정과 필터에 맞는 항목이 없습니다. Preferences 또는 필터를 조정해 보세요.</div>`}function openPrefs(){applyPrefs();$('#prefsOverlay').classList.add('open')}function closePrefs(){$('#prefsOverlay').classList.remove('open')}$('#prefsForm').addEventListener('submit',e=>{e.preventDefault();prefs={regions:$('#prefRegions').value.trim(),careerFrom:Number($('#prefCareerFrom').value)||0,careerTo:Number($('#prefCareerTo').value)||40,targetSalary:Number($('#prefSalary').value)||5500,maxCommute:Number($('#prefCommute').value)||40,minRating:Number($('#prefRating').value)||0};if(prefs.careerFrom>prefs.careerTo)[prefs.careerFrom,prefs.careerTo]=[prefs.careerTo,prefs.careerFrom];try{localStorage.setItem('projectRadarPrefs',JSON.stringify(prefs))}catch(e){}applyPrefs();closePrefs();render()});$('#reloadBtn').addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('refresh',Date.now());location.replace(u.href)});$('#updateRequestBtn').addEventListener('click',async()=>{const b=$('#updateRequestBtn'),text='Project Radar의 채용 데이터를 지금 수동 업데이트해줘';try{await navigator.clipboard.writeText(text);b.textContent='Copied';setTimeout(()=>b.textContent='Sync',1600)}catch(e){b.textContent='Ask in chat';setTimeout(()=>b.textContent='Sync',1800)}});$('#settingsBtn').addEventListener('click',openPrefs);$('#prefCancel').addEventListener('click',closePrefs);$('#prefReset').addEventListener('click',()=>{prefs={...PREF_DEFAULTS};applyPrefs()});$('#prefsOverlay').addEventListener('click',e=>{if(e.target===$('#prefsOverlay'))closePrefs()});$('#focusBtn').addEventListener('click',()=>{let on=document.body.classList.toggle('privacy');$('#focusBtn').textContent=on?'Return':'Focus'});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#prefsOverlay').classList.contains('open')){document.body.classList.add('privacy');$('#focusBtn').textContent='Return'}});$('#updatedAt').textContent=UPDATED_AT;$('#footerUpdated').textContent='Data updated: '+UPDATED_AT;$('#upper').innerHTML=upper.map(x=>`<div class="upperItem"><b>${x.company} · ${x.title}</b><p>${x.note}</p><a href="${x.url}" target="_blank" rel="noopener">공고 열기 →</a></div>`).join('');['search','source','sort','regionPref','careerPref','salary5500','under40','rating28'].forEach(id=>$('#'+id).addEventListener('input',render));applyPrefs();render()})();
 </script>

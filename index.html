@@ -99,7 +99,7 @@ details.salaryDetails{display:inline-block;margin-left:5px;vertical-align:middle
 <div class="privacyCover"><b>Project Radar</b><span>Workspace protected. Select Return to continue.</span></div><div class="prefsOverlay" id="prefsOverlay" role="dialog" aria-modal="true" aria-labelledby="prefsTitle"><form class="prefsPanel" id="prefsForm"><h2 id="prefsTitle">Preferences</h2><p>이 값은 이 브라우저에 저장되며 필터 기준으로 사용됩니다.</p><div class="prefGrid"><div class="prefField wide"><label for="prefRegions">선호 지역</label><input id="prefRegions" placeholder="강남구, 분당구, 송파구, 서초구"><div class="prefHint">쉼표로 구분하세요. ‘선호지역만’ 필터에 반영됩니다.</div></div><div class="prefField"><label for="prefCareerFrom">경력 시작</label><input id="prefCareerFrom" type="number" min="0" max="40"></div><div class="prefField"><label for="prefCareerTo">경력 끝</label><input id="prefCareerTo" type="number" min="0" max="40"></div><div class="prefField"><label for="prefSalary">목표 연봉 (만원)</label><input id="prefSalary" type="number" min="2000" step="100"></div><div class="prefField"><label for="prefCommute">최대 통근시간 (분)</label><input id="prefCommute" type="number" min="10" max="180"></div><div class="prefField"><label for="prefRating">최소 잡플래닛 평점</label><input id="prefRating" type="number" min="0" max="5" step="0.1"></div></div><div class="prefActions"><button type="button" id="prefReset">Reset</button><button type="button" id="prefCancel">Cancel</button><button class="save" type="submit">Save</button></div></form></div>
 <script>
 /*DATA_START*/
-const UPDATED_AT="2026-12-28 09:19 KST";
+const UPDATED_AT="2026-12-28 09:21 KST";
 const jobs=[
   {
     "rank": 1,
@@ -292,35 +292,6 @@ const jobs=[
   },
   {
     "rank": 7,
-    "company": "㈜다나함",
-    "careerMin": 5,
-    "careerMax": 40,
-    "salaryMin": null,
-    "salaryMax": null,
-    "salaryQualified": false,
-    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EB%8B%A4%EB%82%98%ED%95%A8",
-    "title": "인테리어 디자이너 (팀장·팀원)",
-    "source": "잡코리아",
-    "url": "https://m.jobkorea.co.kr/Recruit/GI_Read/50495530?positionId=0SF013PJTRVQJ",
-    "deadline": "12월 27일",
-    "deadlineDate": "2026-12-27",
-    "location": "서울 서초구 양재",
-    "commute": 27,
-    "career": "5년 이상",
-    "salary": "회사내규·면접 후 결정",
-    "rating": null,
-    "direct": true,
-    "new": false,
-    "score": 88,
-    "tags": [
-      "서초",
-      "경력5년+",
-      "설계·공간디자인"
-    ],
-    "risk": "잡플래닛 2.2, 리뷰 12건. 선호 기준 미달이며 공개 연봉은 회사내규·면접 후 결정. 기존 12월 18일에서 12월 27일로 모집기간 연장 확인."
-  },
-  {
-    "rank": 8,
     "company": "스페이스플래너스",
     "careerMin": 3,
     "careerMax": 8,
@@ -349,7 +320,7 @@ const jobs=[
     "risk": "잡플래닛 리뷰 0건. 리멤버 직원 수 3명, 기업 평균연봉 5,400만 원은 제안액이 아님."
   },
   {
-    "rank": 9,
+    "rank": 8,
     "company": "비나인스튜디오",
     "careerMin": 3,
     "careerMax": 40,
@@ -378,7 +349,7 @@ const jobs=[
     "risk": "설계와 현장기술팀을 분리해 디자인에 집중하는 구조. 토요일 격주 출근 조건과 정확한 근무지·제안연봉은 면접 전 확인 필요."
   },
   {
-    "rank": 10,
+    "rank": 9,
     "company": "디자인토큰",
     "careerMin": 5,
     "careerMax": 40,
@@ -389,8 +360,8 @@ const jobs=[
     "title": "인테리어 디자인 기획 팀장",
     "source": "잡코리아",
     "url": "https://zighang.com/recruitment/3c0ebcda-f247-41ba-bb9b-84aab41b1b05",
-    "deadline": "1월 초",
-    "deadlineDate": "2027-01-05",
+    "deadline": "채용 시",
+    "deadlineDate": "2099-12-31",
     "location": "서울 동대문구 장안동",
     "commute": 65,
     "career": "5년 이상",
@@ -408,7 +379,7 @@ const jobs=[
     "risk": "목표 연봉을 포함하고 팀 리딩·콘셉트·현장 상세검토가 강점. 주거 전담 여부가 불명확하고 통근시간이 길다."
   },
   {
-    "rank": 11,
+    "rank": 10,
     "company": "스페이스플래닝",
     "careerMin": 7,
     "careerMax": 40,
@@ -438,36 +409,7 @@ const jobs=[
     "risk": "경력과 지역이 정확히 맞고 기획·실시설계·감리·협력사 조율을 활용 가능. 호텔 중심 프로젝트 비중은 확인 필요."
   },
   {
-    "rank": 12,
-    "company": "㈜에이치디지코리아",
-    "careerMin": 5,
-    "careerMax": 40,
-    "salaryMin": null,
-    "salaryMax": null,
-    "salaryQualified": false,
-    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EC%97%90%EC%9D%B4%EC%B9%98%EB%94%94%EC%A7%80%EC%BD%94%EB%A6%AC%EC%95%84",
-    "title": "모델하우스 사인 디자이너",
-    "source": "잡코리아",
-    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50435707",
-    "deadline": "12월 26일",
-    "deadlineDate": "2026-12-26",
-    "location": "서울 송파구 가락",
-    "commute": 35,
-    "career": "5년 이상",
-    "salary": "회사내규·면접 후 결정",
-    "rating": null,
-    "direct": true,
-    "new": false,
-    "score": 84,
-    "tags": [
-      "송파",
-      "모델하우스",
-      "경력5년+"
-    ],
-    "risk": "모델하우스 프로젝트 경험을 활용할 수 있고 송파구 근무로 통근 조건이 좋음. 다만 공간 설계보다 사인 디자인 비중이 크며 공개 연봉과 정확한 법인 평점은 미확인."
-  },
-  {
-    "rank": 13,
+    "rank": 11,
     "company": "페이지",
     "careerMin": 5,
     "careerMax": 15,
@@ -496,36 +438,7 @@ const jobs=[
     "risk": "경력과 직급은 적합. 경기 내 상세 근무지와 주거 프로젝트 비중, 공개 연봉은 확인 필요."
   },
   {
-    "rank": 14,
-    "company": "도미솔루스",
-    "careerMin": 2,
-    "careerMax": 40,
-    "salaryMin": null,
-    "salaryMax": null,
-    "salaryQualified": false,
-    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EB%8F%84%EB%AF%B8%EC%86%94%EB%A3%A8%EC%8A%A4",
-    "title": "주거공간 인테리어 디자이너",
-    "source": "잡코리아",
-    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50444359",
-    "deadline": "12월 26일",
-    "deadlineDate": "2026-12-26",
-    "location": "경기 성남시 분당권",
-    "commute": 25,
-    "career": "2년 이상",
-    "salary": "공개 범위 없음",
-    "rating": null,
-    "direct": true,
-    "new": false,
-    "score": 82,
-    "tags": [
-      "분당권",
-      "주거공간",
-      "포트폴리오"
-    ],
-    "risk": "정자역 접근성과 주거 직무 적합성이 강점. 상세 주소, 정확한 경력 직급, 공개 연봉과 잡플래닛 법인 평점은 확인 필요."
-  },
-  {
-    "rank": 15,
+    "rank": 12,
     "company": "하이드",
     "careerMin": 1,
     "careerMax": 40,
@@ -554,7 +467,7 @@ const jobs=[
     "risk": "모델하우스·견본주택 단위세대 및 커뮤니티 설계로 직무 적합도가 높음. 2027년 1월 11일까지 재게시 확인. 공개 연봉과 정확한 법인 평점은 미확인."
   },
   {
-    "rank": 16,
+    "rank": 13,
     "company": "아파트멘터리 Arckit",
     "careerMin": 5,
     "careerMax": 40,
@@ -583,7 +496,7 @@ const jobs=[
     "risk": "주방·수납 컨설팅, 설계·실측·발주·시공 품질관리 직무. 주방가구 경력 증빙과 공개 처우 확인 필요."
   },
   {
-    "rank": 17,
+    "rank": 14,
     "company": "소호아이앤디",
     "careerMin": 1,
     "careerMax": 40,
@@ -615,7 +528,7 @@ const jobs=[
     "risk": "7~8년차 처우 미확인. 월~목 18:30 퇴근, 잡플래닛 평점 1.6."
   },
   {
-    "rank": 18,
+    "rank": 15,
     "company": "공감디자인",
     "careerMin": 3,
     "careerMax": 40,
@@ -644,7 +557,7 @@ const jobs=[
     "risk": "강남·서초·송파·분당·판교 하이엔드 아파트 전문. 회사 채용 페이지에서 진행 중으로 표시되나 제안연봉과 잡플래닛 전체평점은 미확인."
   },
   {
-    "rank": 19,
+    "rank": 16,
     "company": "일진디앤코",
     "careerMin": 5,
     "careerMax": 40,
@@ -673,7 +586,7 @@ const jobs=[
     "risk": "공간 리뉴얼 기획·설계 디렉션·품질관리로 전환 가능성이 높지만 주거가 아닌 오피스·공장 중심이며 통근이 멂."
   },
   {
-    "rank": 20,
+    "rank": 17,
     "company": "빌리브스페이스",
     "careerMin": 0,
     "careerMax": 40,
@@ -702,7 +615,7 @@ const jobs=[
     "risk": "아파트 표준 평면·마감 모듈·시공도면 체계화로 직접 적합. 경력 연수와 직급·처우가 7년차에 맞는지 확인 필요."
   },
   {
-    "rank": 21,
+    "rank": 18,
     "company": "넥스트라이프",
     "careerMin": 5,
     "careerMax": 40,
@@ -731,7 +644,7 @@ const jobs=[
     "risk": "대리 포지션은 5년 이상으로 지원 범위에 해당하나 팀장은 10년 이상. 잡플래닛 기업 전체평점 1.5(리뷰 24건)로 선호평점 2.8 미달. 정자역 출발 카카오맵 최단 대중교통 28분(도보 12분 포함). 연봉 미공개."
   },
   {
-    "rank": 22,
+    "rank": 19,
     "company": "바소디자인",
     "careerMin": 2,
     "careerMax": 10,
@@ -759,7 +672,7 @@ const jobs=[
     "risk": "주거공간 설계 직무이나 아파트 단위세대·커뮤니티 전담은 아님. 7명 규모 소기업이며 잡플래닛 전체평점·리뷰 수와 확정 연봉 범위 미확인."
   },
   {
-    "rank": 23,
+    "rank": 20,
     "company": "도시유랑단",
     "careerMin": 0,
     "careerMax": 40,
@@ -788,7 +701,7 @@ const jobs=[
     "risk": "원룸·쉐어하우스의 공간 개선과 상품기획으로 직무 전환성이 높으나 설계도면보다 스타일링·소싱 비중이 크고 처우 미공개."
   },
   {
-    "rank": 24,
+    "rank": 21,
     "company": "블렌드인",
     "careerMin": 1,
     "careerMax": 40,
@@ -817,7 +730,7 @@ const jobs=[
     "risk": "설계·자재발주·현장 디자인감리까지 담당. 공고에 서울 내 상세 근무지와 공개 연봉이 없어 확인 필요."
   },
   {
-    "rank": 25,
+    "rank": 22,
     "company": "스튜디오한독",
     "careerMin": 2,
     "careerMax": 40,
@@ -846,35 +759,7 @@ const jobs=[
     "risk": "공개 연봉 범위에 목표액이 포함되나 보장액은 아님. 정자역 통근 약 60분대로 기준 초과. 잡플래닛에서 정확한 법인 평점·리뷰 수를 확인하지 못함."
   },
   {
-    "rank": 26,
-    "company": "스페이스필모어",
-    "careerMin": 0,
-    "careerMax": 40,
-    "salaryMin": null,
-    "salaryMax": null,
-    "salaryQualified": false,
-    "jobplanet": "https://www.jobplanet.co.kr/companies/489191/reviews/%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%ED%95%84%EB%AA%A8%EC%96%B4",
-    "title": "브랜드 아파트 단위세대·커뮤니티",
-    "source": "잡코리아",
-    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50447383",
-    "deadline": "12월 27일",
-    "deadlineDate": "2026-12-27",
-    "location": "서울 성동구 성수",
-    "commute": 53,
-    "career": "신입·경력",
-    "salary": "면접 후 결정",
-    "rating": 3,
-    "direct": true,
-    "new": false,
-    "score": 78,
-    "tags": [
-      "래미안·자이",
-      "분양설계"
-    ],
-    "risk": "공동주택 단위세대·커뮤니티 평면 기획과 실시설계 직무. 12월 27일까지 잡코리아 즉시지원이 확인됨. 통근 약 53분으로 기준 초과하며 잡플래닛 3.0은 리뷰 1건, 희망연봉 충족 여부는 미확인."
-  },
-  {
-    "rank": 27,
+    "rank": 23,
     "company": "피제이디자인",
     "careerMin": 4,
     "careerMax": 15,
@@ -902,7 +787,7 @@ const jobs=[
     "risk": "모델하우스·주택홍보관 경험을 직접 인정하는 직무. 통근 약 55분으로 기준 초과이며 정확한 법인의 잡플래닛 전체평점·리뷰 수와 확정 연봉 범위는 미확인."
   },
   {
-    "rank": 28,
+    "rank": 24,
     "company": "해비치호텔앤드리조트",
     "careerMin": 5,
     "careerMax": 40,
@@ -937,7 +822,7 @@ const jobs=[
     "rating": null,
     "new": true,
     "direct": true,
-    "rank": 29,
+    "rank": 25,
     "company": "현대리바트",
     "careerMin": 6,
     "careerMax": 40,
@@ -961,36 +846,7 @@ const jobs=[
     "risk": "공동주택 단위세대 설계 경험을 우대하고 6년 이상 경력이 적합. 프로젝트 계약직이며 근무지·공개 연봉·정확한 잡플래닛 전체평점과 리뷰 수는 미확인."
   },
   {
-    "rank": 30,
-    "company": "명성인토피아",
-    "careerMin": 2,
-    "careerMax": 40,
-    "salaryMin": null,
-    "salaryMax": null,
-    "salaryQualified": false,
-    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EB%AA%85%EC%84%B1%EC%9D%B8%ED%86%A0%ED%94%BC%EC%95%84",
-    "title": "공동주택 세대·모델하우스 설계 경력직",
-    "source": "잡코리아",
-    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50260558",
-    "deadline": "12월 27일",
-    "deadlineDate": "2026-12-27",
-    "location": "서울 송파",
-    "commute": 40,
-    "career": "2년 이상",
-    "salary": "회사내규",
-    "rating": 2.6,
-    "direct": true,
-    "new": false,
-    "score": 77,
-    "tags": [
-      "송파",
-      "단위세대",
-      "모델하우스"
-    ],
-    "risk": "공동주택 세대·모델하우스 설계 공고가 12월 27일까지 즉시지원 가능으로 확인됨. 잡플래닛 2.6으로 선호 기준 미달이며 연봉 확정 정보 없음."
-  },
-  {
-    "rank": 31,
+    "rank": 26,
     "company": "아난티",
     "careerMin": 5,
     "careerMax": 40,
@@ -1019,7 +875,7 @@ const jobs=[
     "risk": "가구·마감·배치와 프로젝트 관리 역량을 활용할 수 있으나 주거 설계 전담이 아니며 처우 미공개."
   },
   {
-    "rank": 32,
+    "rank": 27,
     "company": "드림하우스컴퍼니",
     "careerMin": 7,
     "careerMax": 40,
@@ -1048,7 +904,7 @@ const jobs=[
     "risk": "경력 조건은 정확히 맞지만 정자역 통근 약 60분 후반대로 기준 초과. 공개 연봉 없음. 잡플래닛에서 정확한 법인 평점·리뷰 수를 확인하지 못함."
   },
   {
-    "rank": 33,
+    "rank": 28,
     "company": "라봄디자인",
     "careerMin": 2,
     "careerMax": 40,
@@ -1077,65 +933,7 @@ const jobs=[
     "risk": "콘셉트부터 실시설계·제작가구·현장 품질관리까지 담당. 서울 내 상세 근무지와 공개 연봉은 확인되지 않음."
   },
   {
-    "rank": 34,
-    "company": "온더디자인",
-    "careerMin": 1,
-    "careerMax": 40,
-    "salaryMin": 3200,
-    "salaryMax": 4500,
-    "salaryQualified": false,
-    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EC%98%A8%EB%8D%94%EB%94%94%EC%9E%90%EC%9D%B8",
-    "title": "주거 인테리어 경력 디자이너",
-    "source": "잡코리아",
-    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50436740",
-    "deadline": "12월 26일",
-    "deadlineDate": "2026-12-26",
-    "location": "경기 과천시",
-    "commute": 45,
-    "career": "1년 이상",
-    "salary": "연 3,200만~4,500만 원",
-    "rating": null,
-    "direct": true,
-    "new": false,
-    "score": 76,
-    "tags": [
-      "주거",
-      "과천",
-      "포트폴리오"
-    ],
-    "risk": "주거 인테리어 설계 직무 자체는 직접 적합. 과천 근무로 목표 통근 40분을 넘을 가능성이 있고 공개 연봉 상단도 목표보다 낮다."
-  },
-  {
-    "rank": 35,
-    "company": "가온디에스",
-    "careerMin": 4,
-    "careerMax": 10,
-    "salaryMin": null,
-    "salaryMax": null,
-    "salaryQualified": false,
-    "jobplanet": "https://www.jobplanet.co.kr/companies/134367/reviews/%EA%B0%80%EC%98%A8%EB%94%94%EC%97%90%EC%8A%A4",
-    "title": "단위세대·커뮤니티 인테리어 설계",
-    "source": "잡코리아",
-    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50246442",
-    "deadline": "12월 26일",
-    "deadlineDate": "2026-12-26",
-    "location": "서울 마포구 서교",
-    "commute": 56,
-    "career": "4~10년",
-    "salary": "회사내규",
-    "rating": 2,
-    "direct": true,
-    "new": false,
-    "score": 75,
-    "tags": [
-      "단위세대",
-      "커뮤니티",
-      "대리·과장급"
-    ],
-    "risk": "정자역 출발 대중교통 약 56분으로 기준 초과. 잡플래닛 기업 전체평점 2.0, 리뷰 1건으로 선호 기준 미달이며 대표성이 낮음. 공개 연봉 범위는 없고 회사내규."
-  },
-  {
-    "rank": 36,
+    "rank": 29,
     "company": "더라움인테리어",
     "careerMin": 1,
     "careerMax": 10,
@@ -1164,7 +962,7 @@ const jobs=[
     "risk": "7~8년 경력이 범위에 포함되지만 경기 내 상세 근무지, 공개 연봉, 정확한 법인 평점은 확인되지 않음."
   },
   {
-    "rank": 37,
+    "rank": 30,
     "company": "㈜플랜모리",
     "careerMin": 4,
     "careerMax": 40,
@@ -1193,7 +991,7 @@ const jobs=[
     "risk": "잡코리아 상세에서 연 4,200만 원과 즉시지원을 확인. 주거 인테리어 직접 적합이나 목표 연봉보다 낮고 통근시간이 길다."
   },
   {
-    "rank": 38,
+    "rank": 31,
     "company": "오지아이건설",
     "careerMin": 0,
     "careerMax": 3,
@@ -1222,66 +1020,7 @@ const jobs=[
     "risk": "건축·인테리어 설계와 CAD·SketchUp 업무는 경력과 연결되지만, 주거 상품개발 전담 공고는 아니며 요구 경력은 0~3년으로 7~8년차보다 낮음. 공개 연봉은 회사내규이고 잡코리아 기업 평균 4,948만 원은 제안액이 아님. 정확한 잡플래닛 전체평점·리뷰 수는 확인되지 않음. 정자역 출발은 환승·도보 포함 약 41분으로 선호 기준보다 소폭 초과."
   },
   {
-    "rank": 39,
-    "company": "알스퀘어디자인",
-    "careerMin": 3,
-    "careerMax": 15,
-    "salaryMin": null,
-    "salaryMax": null,
-    "salaryQualified": false,
-    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EC%95%8C%EC%8A%A4%ED%80%98%EC%96%B4%EB%94%94%EC%9E%90%EC%9D%B8",
-    "title": "인테리어 설계(Design) 담당자",
-    "source": "리멤버",
-    "url": "https://career.rememberapp.co.kr/job/posting/355489",
-    "deadline": "12월 23일",
-    "deadlineDate": "2026-12-23",
-    "location": "서울 서초구",
-    "commute": 38,
-    "career": "3~15년",
-    "salary": "미공개",
-    "rating": null,
-    "direct": true,
-    "new": false,
-    "score": 74,
-    "tags": [
-      "서초",
-      "설계",
-      "마감임박"
-    ],
-    "risk": "리멤버에서 현재 지원 가능, 12월 23일 마감으로 확인. 경력 범위와 서초 근무는 적합하나 주거 전담 여부와 공개 연봉·잡플래닛 전체평점은 미확인."
-  },
-  {
-    "salaryMin": null,
-    "salaryMax": null,
-    "salaryQualified": false,
-    "rating": null,
-    "new": true,
-    "direct": true,
-    "rank": 40,
-    "company": "에이36프로젝트",
-    "careerMin": 3,
-    "careerMax": 40,
-    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EC%97%90%EC%9D%B436%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8",
-    "title": "주거공간 실내건축 인테리어 설계",
-    "source": "사람인",
-    "url": "https://zighang.com/recruitment/ae2cee47-43b8-43eb-9f68-351366d5beae",
-    "deadline": "12월 26일",
-    "deadlineDate": "2026-12-26",
-    "location": "경기(상세 미확인)",
-    "commute": null,
-    "career": "3년 이상",
-    "salary": "면접 후 결정",
-    "score": 73,
-    "tags": [
-      "신규",
-      "주거공간",
-      "하이엔드",
-      "마감임박"
-    ],
-    "risk": "주거공간 설계와 하이엔드 경험 우대로 직무 장점이 큼. 상세 주소·통근시간, 공개 연봉, 정확한 잡플래닛 전체평점과 리뷰 수는 미확인."
-  },
-  {
-    "rank": 41,
+    "rank": 32,
     "company": "숨디자인",
     "careerMin": 1,
     "careerMax": 40,
@@ -1310,7 +1049,7 @@ const jobs=[
     "risk": "주거 설계 직무는 적합하지만 공개 연봉 상한 4,200만원으로 목표 5,500만원에 미달. 경기 내 상세 근무지는 확인 필요."
   },
   {
-    "rank": 42,
+    "rank": 33,
     "company": "㈜에몬스가구",
     "careerMin": 3,
     "careerMax": 40,
@@ -1339,7 +1078,7 @@ const jobs=[
     "risk": "정자역 통근 약 83분으로 선호 기준 초과. 주말근무 가능 조건과 설계·영업 병행. 잡플래닛 2.9, 리뷰 247건. 공개 연봉 범위는 없음."
   },
   {
-    "rank": 43,
+    "rank": 34,
     "company": "크래프터",
     "careerMin": 2,
     "careerMax": 10,
@@ -1368,7 +1107,7 @@ const jobs=[
     "risk": "사람인 상세에서 현재 입사지원과 설계·실시설계 업무를 확인. 주거·단위세대 전담 여부, 공개 연봉과 잡플래닛 전체평점은 미확인."
   },
   {
-    "rank": 44,
+    "rank": 35,
     "company": "㈜대웅개발",
     "careerMin": 8,
     "careerMax": 15,
@@ -1398,36 +1137,7 @@ const jobs=[
     "risk": "잡플래닛 1.6, 리뷰 43건으로 선호 기준 미달. 발리 근무 및 현장 업무 가능 조건이 있으며 공동주택 직접 설계보다는 발주처 공간기획·PM 성격. 직무 확장성이 커 리스크를 명시해 포함."
   },
   {
-    "rank": 45,
-    "company": "디자인토큰",
-    "careerMin": 5,
-    "careerMax": 40,
-    "salaryMin": null,
-    "salaryMax": null,
-    "salaryQualified": false,
-    "jobplanet": "https://www.jobplanet.co.kr/search?query=%EB%94%94%EC%9E%90%EC%9D%B8%ED%86%A0%ED%81%B0",
-    "title": "인테리어 설계 경력직",
-    "source": "잡코리아",
-    "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50429098",
-    "deadline": "12월 25일",
-    "deadlineDate": "2026-12-25",
-    "location": "서울 동대문구 장안동",
-    "commute": 65,
-    "career": "5년 이상",
-    "salary": "직전·희망연봉 기재·협의",
-    "rating": null,
-    "direct": false,
-    "new": false,
-    "score": 69,
-    "tags": [
-      "경력5년+",
-      "기본설계",
-      "3D"
-    ],
-    "risk": "경력 조건과 설계 역량은 맞지만 주거 전담 여부가 불명확하고 통근시간이 길다. 확정 연봉 숫자는 공개되지 않음."
-  },
-  {
-    "rank": 46,
+    "rank": 36,
     "company": "쿠다디자인",
     "careerMin": 2,
     "careerMax": 40,
@@ -1456,7 +1166,7 @@ const jobs=[
     "risk": "아파트·주거 기획·설계와 사람인 입사지원을 확인. 인천 남동구로 통근 기준을 크게 초과하며 공개 연봉과 정확한 기업 평점은 미확인."
   },
   {
-    "rank": 47,
+    "rank": 37,
     "company": "희림종합건축사사무소",
     "careerMin": 3,
     "careerMax": 40,

@@ -99,7 +99,7 @@ details.salaryDetails{display:inline-block;margin-left:5px;vertical-align:middle
 <div class="privacyCover"><b>Project Radar</b><span>Workspace protected. Select Return to continue.</span></div><div class="prefsOverlay" id="prefsOverlay" role="dialog" aria-modal="true" aria-labelledby="prefsTitle"><form class="prefsPanel" id="prefsForm"><h2 id="prefsTitle">Preferences</h2><p>이 값은 이 브라우저에 저장되며 필터 기준으로 사용됩니다.</p><div class="prefGrid"><div class="prefField wide"><label for="prefRegions">선호 지역</label><input id="prefRegions" placeholder="강남구, 분당구, 송파구, 서초구"><div class="prefHint">쉼표로 구분하세요. ‘선호지역만’ 필터에 반영됩니다.</div></div><div class="prefField"><label for="prefCareerFrom">경력 시작</label><input id="prefCareerFrom" type="number" min="0" max="40"></div><div class="prefField"><label for="prefCareerTo">경력 끝</label><input id="prefCareerTo" type="number" min="0" max="40"></div><div class="prefField"><label for="prefSalary">목표 연봉 (만원)</label><input id="prefSalary" type="number" min="2000" step="100"></div><div class="prefField"><label for="prefCommute">최대 통근시간 (분)</label><input id="prefCommute" type="number" min="10" max="180"></div><div class="prefField"><label for="prefRating">최소 잡플래닛 평점</label><input id="prefRating" type="number" min="0" max="5" step="0.1"></div></div><div class="prefActions"><button type="button" id="prefReset">Reset</button><button type="button" id="prefCancel">Cancel</button><button class="save" type="submit">Save</button></div></form></div>
 <script>
 /*DATA_START*/
-const UPDATED_AT="2026-12-23 10:17 KST";
+const UPDATED_AT="2026-12-28 09:19 KST";
 const jobs=[
   {
     "rank": 1,
@@ -273,8 +273,8 @@ const jobs=[
     "location": "서울 강남구 도산대로",
     "commute": 38,
     "career": "3년 이상",
-    "salary": "회사내규",
-    "rating": null,
+    "salary": "회사내규 · 전체 평균 참고 4,509만~4,916만원",
+    "rating": 2.7,
     "direct": true,
     "new": false,
     "score": 89,
@@ -284,7 +284,11 @@ const jobs=[
       "아파트",
       "설계·현장감리"
     ],
-    "risk": "아파트 실측, 디자인·레이아웃 미팅, 견적·실행예산, 현장감리까지 직접 적합. 공개 연봉과 정확한 잡플래닛 전체평점은 미확인."
+    "risk": "직무 적합성은 매우 높음. 잡플래닛 전체평점 2.7(리뷰 약 100건)로 선호 기준 2.8보다 낮고, 복지·급여 2.3·워라밸 3.4 수준. 성장성과 시스템은 강점이나 담당 현장 수, 야간·주말 고객 대응, 성과급 구조와 목표연봉 5,500만원 충족 여부를 면접에서 확인 필요.",
+    "estimatedSalary": "7년차 제안액 미공개 · 5,500만원 이상 협상 필요",
+    "estimateBasis": "잡코리아 최근 5년 평균 4,509만원 · 잡플래닛 국민연금 기준 전체 평균 4,916만원",
+    "masterNote": "전체 직군 평균으로 실제 제안연봉과 다름",
+    "estimateUrl": "https://www.jobplanet.co.kr/companies/323303/salaries"
   },
   {
     "rank": 7,
